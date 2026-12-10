@@ -1,0 +1,114 @@
+:root {
+  color-scheme: light;
+  --ink: #1a1814;
+  --paper: #faf8f5;
+  --link: #0c3d86;
+  --line: #d9d3c8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  transform: translateY(-150%);
+  background: #fff;
+  color: var(--ink);
+  padding: 0.5rem 0.75rem;
+  z-index: 1;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+body:has(.skip:focus) .wrap {
+  padding-top: 4.75rem;
+}
+
+.wrap {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 3rem;
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+.mark {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.15rem;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+p,
+li {
+  overflow-wrap: break-word;
+}
+
+ul {
+  padding-left: 1.2rem;
+}
+
+li + li {
+  margin-top: 0.55rem;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+.skip:focus {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.55rem 0;
+}
+
+@media (max-width: 24rem) {
+  h1 {
+    font-size: 1.5rem;
+  }
+}
